@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of E-commerce Tech Stack Scanner",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Detected stacks dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "itemCount": {
+      "type": "number",
+      "title": "Total stores scanned",
+      "template": "{{run.usageInfo.items}}"
+    }
+  }
+}

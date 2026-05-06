@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "storeUrl": { "type": "string", "description": "Scanned storefront URL" },
+    "platform": { "type": "string", "description": "Guessed e-com platform (e.g. Shopify, WooCommerce)" },
+    "apps": { "type": "array", "description": "Detected Shopify apps/plugins" },
+    "scripts": { "type": "array", "description": "Loaded JS/CSS/script sources" },
+    "stackSignals": { "type": "array", "description": "Other tech stack signals (e.g. theme, JS libs, trackers)" },
+    "metaTags": { "type": "object", "description": "Key meta tags found (e.g. generator, shopify-meta)" },
+    "screenshotKey": { "type": "string", "description": "KVS key where screenshot was saved (if enabled)" },
+    "timestamp": { "type": "string", "description": "Scan timestamp" }
+  },
+  "views": {
+    "overview": {
+      "title": "Tech Stack Overview",
+      "transformation": { "fields": ["storeUrl","platform","apps","timestamp"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "storeUrl": { "label": "Store", "format": "link" },
+          "platform": { "label": "Platform", "format": "text" },
+          "apps": { "label": "Apps/Plugins", "format": "array" },
+          "timestamp": { "label": "When", "format": "text" }
+        }
+      }
+    }
+  }
+}

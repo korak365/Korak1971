@@ -1,0 +1,43 @@
+{
+  "title": "Input schema for E-commerce Tech Stack Scanner",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://shop.example.com" }
+      ]
+    },
+    "usePlaywright": {
+      "title": "Use Playwright (browser crawler)",
+      "type": "boolean",
+      "description": "Use PlaywrightCrawler for JS-heavy / protected themes. CheerioCrawler recommended for most Shopify stores.",
+      "default": false
+    },
+    "maxRequestsPerCrawl": {
+      "title": "Max requests per crawl",
+      "type": "integer",
+      "default": 100
+    },
+    "screenshot": {
+      "title": "Screenshot landing page",
+      "type": "boolean",
+      "default": false
+    },
+    "stackSignaturesKvKey": {
+      "title": "Stack signatures KVS key",
+      "type": "string",
+      "description": "KVS key with custom signatures (JSON array: {name,match,type,example}) if you want to override or extend built-ins.",
+      "default": ""
+    },
+    "storagePrefix": {
+      "title": "KVS storage prefix",
+      "type": "string",
+      "default": "tech-stack-scanner"
+    }
+  },
+  "required": ["startUrls"]
+}
